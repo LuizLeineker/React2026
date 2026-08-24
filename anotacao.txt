@@ -1,0 +1,38 @@
+DICAS + STEP FOR STEP
+
+==================
+DICAS
+==================
+extensão no VSCODE, usar o dotnet 8 
+git para aux
+seria interessante colocar as extensão aqui, vai que na hora da bo
+ai baixar o projeto feito na aula e é gg, ou melhor em vez de baixar copiar e cola
+
+===================
+EXECUÇÃO
+===================
+Primeira coisa, ativar autosave
+---
+Criação de Projeto Dotnet
+---
+Principal
+
+dotnet new sln -o MinhaSolucao
+
+entra na pasta da solution: cd ./MinhaSolucao/
+
+dentro na pasta de solucao criamos o projeto: dotnet new webapi -n MinhaApi
+
+adicionar projeto a solução: dotnet sln add MinhaApi
+
+---
+Bancos e Extras
+
+---
+Criação React (por agora tá puro, sem axios...)
+
+Criar: npx create-react-app meuprojeto --template typescript
+
+depencias: npm i
+
+run: npm start
