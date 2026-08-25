@@ -8,6 +8,8 @@ git para aux
 seria interessante colocar as extensão aqui, vai que na hora da bo
 ai baixar o projeto feito na aula e é gg, ou melhor em vez de baixar copiar e cola
 
+SOBRE O REPO: git ingnore -> visual studio
+
 ===================
 EXECUÇÃO
 ===================
