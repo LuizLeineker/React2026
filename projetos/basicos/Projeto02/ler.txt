@@ -1,0 +1,3 @@
+essa projeto criei só para validar se o projeto 01 é dotnet new webapi -n API, e sim ele é
+mais da para usar normalmente tento esse projeto como o projeto 01, por agora ambos estao sem nada
+tentar na prox aula codar com o professor ou fazer em casa um projeto
