@@ -1,3 +1,6 @@
+ATENÇÃO MAXIMA, SE ATENTAR NA VERSÃO, ATUALMENTE O PC DA FACULDADE ESTÁ  7.0.102, MAIS O PROF FALOU DE USAR O 8
+DA PARA CRIAR 2 REPO.
+
 DICAS + STEP FOR STEP
 
 ==================
@@ -38,3 +41,15 @@ Criar: npx create-react-app meuprojeto --template typescript
 depencias: npm i
 
 run: npm start
+
+
+Codigo Extra:
+para deletar da para usar o msm codigo aqui de baixo
+para listar/search, x representa  o produto, pode ser x, p, produto, esse "nome" é o nome que recebeu na url:
+app.MapGet("/api/produto/buscar{nome}". (string nome) =>{
+Produto? produtoEcontrado = produtos.FirstOrDefault( x => x.Nome == nome); 
+if( produtoEncontrado is null)
+  return Results.NotFound("Produto não econtrado");
+
+return Results.Ok(produtoEncontrado);
+}
