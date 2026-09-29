@@ -1,0 +1,34 @@
+### POSTMAN ou INSOMNIA
+### Instalar a extensão REST CLIENT
+### Criar um arquivo .http
+
+### Raiz do Projeto
+GET http://localhost:5034
+
+### Listar Produtos
+GET http://localhost:5034/api/produto/listar
+
+### Buscar produto por nome MANEIRA 1 /api/produto/search/
+GET http://localhost:5034/api/produto/buscar/Teclado
+
+### Search 
+GET http://localhost:5034/api/produto/search/Teclado
+
+### Cadastrar Produto - AQUI ESTÁ DANDO BO, CODIGO ESTÁ ERRADO
+POST http://localhost:5034/api/produto/cadastrar
+Content-Type: application/json
+
+{
+    "nome" : "Teclado"
+}
+
+### Remover produto por id
+DELETE http://localhost:5195/api/produto/remover/c1c39ad4-4325-433e-ba8d-87957c6efea8
+
+### Alterar Produto
+PUT http://localhost:5195/api/produto/alterar/2e8878aa-1184-496b-8118-ce947b161666
+Content-Type: application/json
+
+{
+    "nome" : "Mouse"
+}

@@ -1,6 +1,13 @@
 ATENÇÃO MAXIMA, SE ATENTAR NA VERSÃO, ATUALMENTE O PC DA FACULDADE ESTÁ  7.0.102, MAIS O PROF FALOU DE USAR O 8
 DA PARA CRIAR 2 REPO.
 
+
+DEU ERRO PARA BAIXAR OS PACOTES, PESQUISAR ESSE ERRO E FAZER EM CASA PARA TESTAR, É ESSA BOSTA DE 7.0
+error: O pacote 'Microsoft.EntityFrameworkCore.Sqlite' é incompatível com as estruturas 'all' no projeto 'C:\MinGW\Luixz\React2026\projetos\basicos\Projeto02\API\API.csproj'.
+
+
+NOTION BANCO https://careful-bite-81a.notion.site/C-Conex-o-da-Aplica-o-com-Banco-de-Dados-f943286c79b58278929281352f483d19
+
 DICAS + STEP FOR STEP
 
 ==================

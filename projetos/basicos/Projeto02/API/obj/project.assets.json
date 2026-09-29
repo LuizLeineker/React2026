@@ -466,11 +466,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\MinGW\\LuizHof\\React2026\\projetos\\basicos\\Projeto02\\API\\API.csproj",
+      "projectUniqueName": "C:\\MinGW\\Luixz\\React2026\\projetos\\basicos\\Projeto02\\API\\API.csproj",
       "projectName": "API",
-      "projectPath": "C:\\MinGW\\LuizHof\\React2026\\projetos\\basicos\\Projeto02\\API\\API.csproj",
+      "projectPath": "C:\\MinGW\\Luixz\\React2026\\projetos\\basicos\\Projeto02\\API\\API.csproj",
       "packagesPath": "C:\\Users\\LUIZANDREHOFFMANNLEI\\.nuget\\packages\\",
-      "outputPath": "C:\\MinGW\\LuizHof\\React2026\\projetos\\basicos\\Projeto02\\API\\obj\\",
+      "outputPath": "C:\\MinGW\\Luixz\\React2026\\projetos\\basicos\\Projeto02\\API\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
