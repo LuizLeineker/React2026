@@ -8,12 +8,14 @@ Em src deixa somente: App.tsx, index.tsx, react-app-env.d.ts
 
 Em public, deixa só index.html
 
+curiosidade: type script e porque as variaveis tem tipo unico fixo, agr no js as variaveis let pd receber string e int...
 
 
 # **Codigo**
 codigo app.tsx do professor:
 
 import React from "react";
+import ComponenteModelo from "./ComponenteModelo";
 //1 - Um componente SEMPRE deve começar com a primeira letra
 //maiúscula
 //2 - Todo componente DEVE ser uma função do JS
@@ -22,6 +24,7 @@ function App() {
   return (
     <div>
       <h1>Projeto base em React com TypeScript</h1>
+      <ComponenteModelo />
     </div>
   );
 }
@@ -29,10 +32,12 @@ function App() {
 export default App;
 
 
-codigo index.tsx (esse não é o do professor, do prof deu erro!)
+
+// INDEX TSX (ESSE NÃO É DO PROFESSOR, PEDI PRO GPT)
 import React from 'react';
 import App from './App';
 import { createRoot } from 'react-dom/client';
+import ComponenteModelo from './ComponenteModelo';
 
 const container = document.getElementById("root");
 
@@ -40,14 +45,37 @@ if (!container) {
   throw new Error("Não foi possível encontrar o elemento 'root' no HTML.");
 }
 
-// Chama a função createRoot diretamente, sem o "ReactDOM."
+// Chama a função createRoot diretamente, sem o "ReactDOM." control + ; comenta linha 
 const root = createRoot(container);  
 
 root.render(
   <React.StrictMode>
-    <App />
+    <App /> 
+    {/* <ComponenteModelo /> */}
   </React.StrictMode>
 );
+
+
+# Componente modelo de teste:
+
+function ComponenteModelo() {
+    return (
+      <div>
+        <h1>Componente em React com TypeScript</h1>
+        <h2>Produtos: </h2>
+        <ul>
+            <li>Notebook Dell Inspiron</li>
+            <li>Smartphone Samsung Galaxy</li>
+            <li>Fone de Ouvido Bluetooth</li>
+            <li>Teclado Mecânico RGB</li>
+            <li>Mouse Sem Fio</li>
+        </ul>
+
+      </div>
+    );
+  }
+
+  export default ComponenteModelo;  
 
 
 
