@@ -1,5 +1,6 @@
 # Projeto .NET 8 + React + SQLite
-
+# COLOCAR O REPO DA PROVA AQUI, O REPO BASICO CRIADO E COLOCAR A PROVA CORRIJIDA COM ALGUMAS OPÇÃOES
+# COLOCAR PROJETO DE FRONT TBM
 Projeto desenvolvido durante as aulas utilizando:
 
 - **.NET 8**
