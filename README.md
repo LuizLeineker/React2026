@@ -1,6 +1,8 @@
 # Projeto .NET 8 + React + SQLite
 # COLOCAR O REPO DA PROVA AQUI, O REPO BASICO CRIADO E COLOCAR A PROVA CORRIJIDA COM ALGUMAS OPÇÃOES
 # COLOCAR PROJETO DE FRONT TBM
+### jogar no gpt essa ultima prova que ele passou em 2025
+https://careful-bite-81a.notion.site/2025-01-Desenvolvimento-Web-Avan-ado-Prova-A1-5-0-pontos-2143286c79b580f3bec2f61bc5dd6903  
 Projeto desenvolvido durante as aulas utilizando:
 
 - **.NET 8**
