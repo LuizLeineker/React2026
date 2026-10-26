@@ -1,0 +1,53 @@
+# **Create**
+cria o projeto, npx create-react-app my-app --template typescript
+para rodar: npm start
+import: npm i
+
+organização:
+Em src deixa somente: App.tsx, index.tsx, react-app-env.d.ts
+
+Em public, deixa só index.html
+
+
+
+# **Codigo**
+codigo app.tsx do professor:
+
+import React from "react";
+//1 - Um componente SEMPRE deve começar com a primeira letra
+//maiúscula
+//2 - Todo componente DEVE ser uma função do JS
+//3 - Todo deve retornar apenas UM elemento HTML
+function App() {
+  return (
+    <div>
+      <h1>Projeto base em React com TypeScript</h1>
+    </div>
+  );
+}
+//4 - OBRIGATORIAMENTE o componente DEVE ser exportado
+export default App;
+
+
+codigo index.tsx (esse não é o do professor, do prof deu erro!)
+import React from 'react';
+import App from './App';
+import { createRoot } from 'react-dom/client';
+
+const container = document.getElementById("root");
+
+if (!container) {
+  throw new Error("Não foi possível encontrar o elemento 'root' no HTML.");
+}
+
+// Chama a função createRoot diretamente, sem o "ReactDOM."
+const root = createRoot(container);  
+
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+
+
+
