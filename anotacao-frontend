@@ -8,6 +8,8 @@ Em src deixa somente: App.tsx, index.tsx, react-app-env.d.ts
 
 Em public, deixa só index.html
 
+# **Extras**
+O professor vai usar o AXIOS para requisição, da para pesquisar sobre, nessa aula ele usou o fetch
 curiosidade: type script e porque as variaveis tem tipo unico fixo, agr no js as variaveis let pd receber string e int...
 
 
@@ -77,5 +79,34 @@ function ComponenteModelo() {
 
   export default ComponenteModelo;  
 
+Lista produto:
 
+import { useEffect } from "react";
+// desafio printar na tela principal o via CEP, dica procurar statos dentro do react, eu acho que é useState nao tenho certeza
+function ListarProduto() {
 
+    //user effect é usado para exucutar qualquer coidado no momento em que o componente estiver sendo aberto
+    useEffect(() => {
+        // fetch mais da para usar o axios para requisição
+        fetch("https://viacep.com.br/ws/01001000/json/")
+        .then((resposta) => resposta.json())
+        .then((dados) => {
+            console.log("Resposta da API ViaCEP:", dados);
+            console.log("local: ", dados.localidade);
+        })
+        .catch((erro) => {
+            console.error("Erro ao consultar o ViaCEP:", erro);
+        });
+
+        console.log("código ok, rodando listaem de produto no console");
+      }, []);
+    
+
+    return (
+      <div>
+        
+      </div>
+    );
+  }
+
+  export default ListarProduto; 
