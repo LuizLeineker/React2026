@@ -1,0 +1,30 @@
+
+### Raiz do Projeto
+GET http://localhost:5153
+
+### Listar Produtos
+GET http://localhost:5153/api/produto/listar
+
+### Buscar produto por nome
+GET http://localhost:5153/api/produto/buscar/Teclado1
+
+### Cadastrar Produto
+POST http://localhost:5153/api/produto/cadastrar
+Content-Type: application/json
+
+{
+    "nome" : "Teclado2",
+    "valor" : 75.50
+}
+
+### Remover produto por id
+DELETE http://localhost:5153/api/produto/remover/0d53d381-ed84-4b42-9e82-ed614d54098f
+
+### Alterar Produto
+PUT http://localhost:5153/api/produto/alterar/0d53d381-ed84-4b42-9e82-ed614d54098f
+Content-Type: application/json
+
+{
+    "nome" : "Mouse",
+    "valor" : 100
+}
