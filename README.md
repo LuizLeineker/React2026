@@ -17,7 +17,7 @@ Material de apoio estruturado para consulta rápida durante a prova de **Desenvo
 4. [🔙 Backend: Criando do Zero (.NET 8)](#-backend-criando-do-zero-net-8)
 5. [🗄️ Banco de Dados, Migrations e Troubleshooting (EF Core 8)](#-banco-de-dados-migrations-e-troubleshooting-ef-core-8)
 6. [🔗 Relacionamentos entre Tabelas (EF Core 1:1, 1:N, N:N)](#-relacionamentos-entre-tabelas-ef-core-11-1n-nn)
-7. [⚛️ Frontend: Setup e Organização (React + TS)](#-frontend-setup-e-organização-react--ts)
+7. [⚛️ Frontend: Setup e Organização (React + TS)](#1.-Comandos-Básicos)
 8. [💻 Códigos Base do Frontend (Cola Rápida)](#-códigos-base-do-frontend-cola-rápida)
 9. [📚 Links Úteis e Checklist Pré-Prova](#-links-úteis-e-checklist-pré-prova)
 
@@ -27,7 +27,7 @@ Material de apoio estruturado para consulta rápida durante a prova de **Desenvo
 
 > 💡 **Espaço dedicado às suas anotações rápidas, atalhos mentais e lembretes para a hora da prova.**
 
-- **Atenção à Versão:** O ambiente da prova usa **.NET 8.0**. Todos os pacotes do Entity Framework (`Sqlite`, `Design`, `dotnet-ef`) devem estar cravados na versão `8.0.0` (ignore qualquer referência antiga ao .NET 7).
+- O ambiente da prova usa **.NET 8.0**. Todos os pacotes do Entity Framework (`Sqlite`, `Design`, `dotnet-ef`) devem estar cravados na versão `8.0.0`
 - **Ordem de Ataque na Prova:**
   1. Se o repositório já vier pronto, não perca tempo criando solução/projeto. Vá direto para `dotnet restore`, `dotnet ef database update` e `dotnet run`.
   2. Se precisar mexer no banco: altere as *Models* $\rightarrow$ confira o `AppDataContext` $\rightarrow$ gere nova *Migration* $\rightarrow$ rode `database update`.
@@ -36,7 +36,22 @@ Material de apoio estruturado para consulta rápida durante a prova de **Desenvo
   - Ative o **Auto Save** logo que abrir o VS Code (`File > Auto Save`).
   - No VS Code, use `Ctrl + ;` para comentar/descomentar linhas rapidamente.
   - Lembre-se que no React o `useEffect` roda ao abrir a tela, e para exibir dados de uma API na página você precisará guardar o retorno em um `useState`.
-- *(Espaço livre: adicione aqui suas anotações de última hora antes da prova!)*
+  - Para criar o react usar o documento manualErro
+---
+-TSCONFIG
+```bash
+"target": "es6",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+```  
 
 ---
 
@@ -342,6 +357,7 @@ var alunos = context.Alunos
 
 ```bash
 npx create-react-app my-app --template typescript   # Cria o projeto
+para criar o projeto usar o manualErro.md
 cd my-app                                           # Entra na pasta
 npm i                                               # Instala dependências (se baixado)
 npm i axios                                         # Instala o Axios para requisições HTTP
