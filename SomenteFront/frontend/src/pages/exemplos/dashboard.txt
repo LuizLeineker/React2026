@@ -1,0 +1,288 @@
+
+import React, { useEffect, useState } from "react";
+import api from "../../api/api";
+import { Task } from "../../models/Task";
+import { Summary } from "../../models/Summary";
+import { formatDate, isOverdue } from "../../utils/date";
+
+function Dashboard() {
+    const userId = window.location.pathname.split("/").pop();
+
+    const [tasks, setTasks] = useState<Task[]>([]);
+    const [summary, setSummary] = useState<Summary | null>(null);
+    const [error, setError] = useState("");
+
+    function navigate(url: string) {
+        window.location.href = url;
+    }
+
+    useEffect(() => {
+        loadTasks();
+    }, [userId]);
+
+    async function loadTasks() {
+        try {
+            const [taskResponse, summaryResponse] = await Promise.all([
+                api.get(`/tasks/list/${userId}`),
+                api.get(`/tasks/summary/${userId}`)
+            ]);
+
+            setTasks(taskResponse.data);
+            setSummary(summaryResponse.data);
+            setError("");
+        } catch {
+            setError("Não foi possível carregar as tarefas.");
+        }
+    }
+
+    async function toggleTask(taskId: number) {
+        try {
+            await api.patch(`/tasks/status/${taskId}`);
+            await loadTasks();
+        } catch {
+            setError("Não foi possível atualizar a tarefa.");
+        }
+    }
+
+    async function deleteTask(taskId: number) {
+        if (!window.confirm("Deseja realmente excluir esta tarefa?")) {
+            return;
+        }
+
+        try {
+            await api.delete(`/tasks/delete/${taskId}`);
+            await loadTasks();
+        } catch {
+            setError("Não foi possível excluir a tarefa.");
+        }
+    }
+
+    function logout() {
+        navigate("/signin");
+    }
+
+    const cards = summary ? [
+        { title: "Total", value: summary.total },
+        { title: "Pendentes", value: summary.pending },
+        { title: "Concluídas", value: summary.completed },
+        { title: "Atrasadas", value: summary.overdue }
+    ] : [];
+
+    return (
+        <div className="app-page">
+
+            <header className="app-bar">
+                <h2>ManagerTask</h2>
+
+                <button onClick={logout}>
+                    Sair
+                </button>
+            </header>
+
+            <main className="container">
+
+                <h1>Minhas tarefas</h1>
+
+                <p>Organize suas atividades.</p>
+
+                <div className="actions">
+
+                    <button
+                        onClick={() =>
+                            navigate(`/tasks/create/${userId}`)
+                        }
+                    >
+                        + Nova tarefa
+                    </button>
+
+                    <button
+                        onClick={() =>
+                            navigate(`/tasks/search/${userId}`)
+                        }
+                    >
+                        Buscar tarefas
+                    </button>
+
+                    <button
+                        onClick={() =>
+                            navigate(`/labels/${userId}`)
+                        }
+                    >
+                        Etiquetas
+                    </button>
+
+                </div>
+
+                {error && (
+                    <div className="alert error">
+                        {error}
+                    </div>
+                )}
+
+                {summary && (
+                    <>
+
+                        <div className="stat-grid">
+
+                            {cards.map(card => (
+                                <div
+                                    key={card.title}
+                                    className="stat-card"
+                                >
+                                    <h2>{card.value}</h2>
+                                    <p>{card.title}</p>
+                                </div>
+                            ))}
+
+                        </div>
+
+                        {summary.dueToday > 0 && (
+                            <div className="alert warning">
+                                Você tem {summary.dueToday}
+                                {" "}tarefa(s) vencendo hoje.
+                            </div>
+                        )}
+
+                        {summary.byLabel.length > 0 && (
+                            <div className="section-card">
+
+                                <h3>Tarefas por etiqueta</h3>
+
+                                <div className="labels">
+
+                                    {summary.byLabel.map(item => (
+                                        <button
+                                            key={item.labelId ?? "none"}
+                                            className="label-chip"
+                                            onClick={() =>
+                                                navigate(
+                                                    `/tasks/search/${userId}?label=${item.labelId ?? "none"}`
+                                                )
+                                            }
+                                        >
+                                            {item.name}: {item.pending}
+                                            {" "}pendente(s) de {item.total}
+                                        </button>
+                                    ))}
+
+                                </div>
+
+                            </div>
+                        )}
+
+                    </>
+                )}
+
+                <div className="section-card">
+
+                    {tasks.length === 0 ? (
+
+                        <div className="empty">
+                            Você ainda não possui tarefas.
+                        </div>
+
+                    ) : (
+
+                        <ul className="task-list">
+
+                            {tasks.map(task => (
+
+                                <li key={task.taskId} className="task-item">
+
+                                    <div className="task-content">
+
+                                        <input
+                                            type="checkbox"
+                                            checked={task.isCompleted}
+                                            onChange={() =>
+                                                toggleTask(task.taskId)
+                                            }
+                                        />
+
+                                        <div className="task-info">
+
+                                            <h3
+                                                className={
+                                                    task.isCompleted
+                                                        ? "completed"
+                                                        : ""
+                                                }
+                                            >
+                                                {task.name}
+                                            </h3>
+
+                                            {task.description && (
+                                                <p>
+                                                    {task.description}
+                                                </p>
+                                            )}
+
+                                            <div className="task-details">
+
+                                                {task.label && (
+                                                    <span className="label-chip">
+                                                        {task.label.name}
+                                                    </span>
+                                                )}
+
+                                                {task.dueDate && (
+                                                    <span
+                                                        className={
+                                                            isOverdue(
+                                                                task.dueDate,
+                                                                task.isCompleted
+                                                            )
+                                                                ? "date-chip overdue"
+                                                                : "date-chip"
+                                                        }
+                                                    >
+                                                        {formatDate(task.dueDate)}
+                                                    </span>
+                                                )}
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div className="task-actions">
+
+                                        <button
+                                            onClick={() =>
+                                                navigate(
+                                                    `/tasks/update/${task.taskId}/${userId}`
+                                                )
+                                            }
+                                        >
+                                            Editar
+                                        </button>
+
+                                        <button
+                                            className="delete-button"
+                                            onClick={() =>
+                                                deleteTask(task.taskId)
+                                            }
+                                        >
+                                            Excluir
+                                        </button>
+
+                                    </div>
+
+                                </li>
+
+                            ))}
+
+                        </ul>
+
+                    )}
+
+                </div>
+
+            </main>
+
+        </div>
+    );
+}
+
+export default Dashboard;

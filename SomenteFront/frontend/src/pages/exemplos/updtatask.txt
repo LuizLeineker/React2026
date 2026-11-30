@@ -1,0 +1,196 @@
+
+import { useEffect, useState } from "react";
+import api from "../../api/api";
+import { Task } from "../../models/Task";
+import { Label } from "../../models/Label";
+
+function UpdateTask() {
+    const parts = window.location.pathname.split("/");
+    const taskId = parts[3];
+    const userId = parts[4];
+
+    const [task, setTask] = useState<Task | null>(null);
+    const [labels, setLabels] = useState<Label[]>([]);
+    const [error, setError] = useState("");
+
+    function navigate(url: string) {
+        window.location.href = url;
+    }
+
+    useEffect(() => {
+        loadData();
+    }, [taskId, userId]);
+
+    async function loadData() {
+        try {
+            const taskResponse = await api.get(`/tasks/${taskId}`);
+            const labelResponse = await api.get(`/label/list/${userId}`);
+
+            setTask(taskResponse.data);
+            setLabels(labelResponse.data);
+        } catch {
+            setError("Não foi possível carregar os dados da tarefa.");
+        }
+    }
+
+    async function updateTask(e: React.FormEvent) {
+        e.preventDefault();
+
+        if (!task) return;
+
+        try {
+            await api.put(`/tasks/update/${taskId}`, {
+                name: task.name,
+                description: task.description ?? null,
+                isCompleted: task.isCompleted,
+                dueDate: task.dueDate ?? null,
+                labelId: task.labelId ?? null
+            });
+
+            navigate(`/dashboard/${userId}`);
+        } catch (err: any) {
+            setError(
+                typeof err.response?.data === "string"
+                    ? err.response.data
+                    : "Não foi possível atualizar a tarefa."
+            );
+        }
+    }
+
+    if (!task) {
+        return (
+            <div className="container">
+                <p>{error || "Carregando tarefa..."}</p>
+            </div>
+        );
+    }
+
+    return (
+        <div className="container form-container">
+
+            <div className="form-card">
+
+                <h1>Atualizar tarefa</h1>
+
+                {error && (
+                    <div className="alert error">
+                        {error}
+                    </div>
+                )}
+
+                <form onSubmit={updateTask}>
+
+                    <label>Nome</label>
+
+                    <input
+                        type="text"
+                        required
+                        value={task.name}
+                        onChange={e =>
+                            setTask({
+                                ...task,
+                                name: e.target.value
+                            })
+                        }
+                    />
+
+                    <label>Descrição</label>
+
+                    <textarea
+                        rows={3}
+                        value={task.description ?? ""}
+                        onChange={e =>
+                            setTask({
+                                ...task,
+                                description: e.target.value
+                            })
+                        }
+                    />
+
+                    <label>Data de vencimento</label>
+
+                    <input
+                        type="date"
+                        value={
+                            task.dueDate
+                                ? task.dueDate.slice(0, 10)
+                                : ""
+                        }
+                        onChange={e =>
+                            setTask({
+                                ...task,
+                                dueDate: e.target.value || null
+                            })
+                        }
+                    />
+
+                    <label>Etiqueta</label>
+
+                    <select
+                        value={task.labelId ?? ""}
+                        onChange={e =>
+                            setTask({
+                                ...task,
+                                labelId: e.target.value
+                                    ? Number(e.target.value)
+                                    : null
+                            })
+                        }
+                    >
+                        <option value="">Sem etiqueta</option>
+
+                        {labels.map(label => (
+                            <option
+                                key={label.labelId}
+                                value={label.labelId}
+                            >
+                                {label.name}
+                            </option>
+                        ))}
+                    </select>
+
+                    <label>Status</label>
+
+                    <select
+                        value={task.isCompleted ? "true" : "false"}
+                        onChange={e =>
+                            setTask({
+                                ...task,
+                                isCompleted: e.target.value === "true"
+                            })
+                        }
+                    >
+                        <option value="false">Pendente</option>
+                        <option value="true">Concluída</option>
+                    </select>
+
+                    <div className="form-buttons">
+
+                        <button
+                            type="submit"
+                            className="primary-button"
+                        >
+                            Salvar
+                        </button>
+
+                        <button
+                            type="button"
+                            className="secondary-button"
+                            onClick={() =>
+                                navigate(`/dashboard/${userId}`)
+                            }
+                        >
+                            Cancelar
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    );
+}
+
+export default UpdateTask;

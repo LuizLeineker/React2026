@@ -1,0 +1,6 @@
+Somente front é só front com algumas tabelas básica para se guiar
+Somente Backend é uma api básica com diversos models
+
+Provas, estão as provas do ano passado e retrasado: manager task e user e comentários
+
+npm install axios react-router-dom

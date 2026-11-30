@@ -1,0 +1,44 @@
+
+function Home() {
+    function navigate(url: string) {
+        window.location.href = url;
+    }
+
+    return (
+        <div className="home-page">
+            <div className="home-card">
+
+                <div className="home-icon">
+                    ✓
+                </div>
+
+                <h1>ManagerTask</h1>
+
+                <p>
+                    Organize suas tarefas e seu tempo.
+                </p>
+
+                <div className="home-buttons">
+
+                    <button
+                        className="primary-button"
+                        onClick={() => navigate("/signin")}
+                    >
+                        Entrar
+                    </button>
+
+                    <button
+                        className="secondary-button"
+                        onClick={() => navigate("/signup")}
+                    >
+                        Criar conta
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    );
+}
+
+export default Home;

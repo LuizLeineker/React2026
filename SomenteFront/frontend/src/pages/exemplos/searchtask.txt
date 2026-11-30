@@ -1,0 +1,271 @@
+
+import { useEffect, useState } from "react";
+import api from "../../api/api";
+import { Task } from "../../models/Task";
+import { Label } from "../../models/Label";
+import { formatDate, isOverdue } from "../../utils/date";
+
+function SearchTask() {
+    const userId = window.location.pathname.split("/").pop();
+    const searchParams = new URLSearchParams(window.location.search);
+
+    const [tasks, setTasks] = useState<Task[]>([]);
+    const [labels, setLabels] = useState<Label[]>([]);
+    const [search, setSearch] = useState("");
+    const [labelFilter, setLabelFilter] = useState(
+        searchParams.get("label") ?? "all"
+    );
+    const [statusFilter, setStatusFilter] = useState("all");
+    const [error, setError] = useState("");
+
+    function navigate(url: string) {
+        window.location.href = url;
+    }
+
+    useEffect(() => {
+        loadTasks();
+        loadLabels();
+    }, [userId]);
+
+    async function loadLabels() {
+        try {
+            const { data } = await api.get(`/label/list/${userId}`);
+            setLabels(data);
+        } catch {
+            setError("Não foi possível carregar as etiquetas.");
+        }
+    }
+
+    async function loadTasks() {
+        try {
+            const { data } = await api.get(`/tasks/list/${userId}`);
+            setTasks(data);
+        } catch {
+            setError("Não foi possível carregar as tarefas.");
+        }
+    }
+
+    async function toggleTask(taskId: number) {
+        try {
+            await api.patch(`/tasks/status/${taskId}`);
+            await loadTasks();
+        } catch {
+            setError("Não foi possível alterar o status.");
+        }
+    }
+
+    async function deleteTask(taskId: number) {
+        if (!window.confirm("Deseja excluir esta tarefa?")) {
+            return;
+        }
+
+        try {
+            await api.delete(`/tasks/delete/${taskId}`);
+            await loadTasks();
+        } catch {
+            setError("Não foi possível excluir a tarefa.");
+        }
+    }
+
+    const filteredTasks = tasks.filter(task =>
+        task.name.toLowerCase().includes(search.toLowerCase())
+        &&
+        (
+            labelFilter === "all"
+            ||
+            (
+                labelFilter === "none"
+                    ? task.labelId == null
+                    : task.labelId === Number(labelFilter)
+            )
+        )
+        &&
+        (
+            statusFilter === "all"
+            ||
+            (
+                statusFilter === "done"
+                    ? task.isCompleted
+                    : !task.isCompleted
+            )
+        )
+    );
+
+    return (
+        <div className="container">
+
+            <h1>Buscar tarefas</h1>
+
+            {error && (
+                <div className="alert error">
+                    {error}
+                </div>
+            )}
+
+            <label>Pesquisar pelo nome</label>
+
+            <input
+                type="text"
+                value={search}
+                onChange={e => setSearch(e.target.value)}
+                placeholder="Digite o nome da tarefa"
+            />
+
+            <div className="filter-grid">
+
+                <div>
+
+                    <label>Etiqueta</label>
+
+                    <select
+                        value={labelFilter}
+                        onChange={e => setLabelFilter(e.target.value)}
+                    >
+                        <option value="all">Todas</option>
+                        <option value="none">Sem etiqueta</option>
+
+                        {labels.map(label => (
+                            <option
+                                key={label.labelId}
+                                value={String(label.labelId)}
+                            >
+                                {label.name}
+                            </option>
+                        ))}
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label>Status</label>
+
+                    <select
+                        value={statusFilter}
+                        onChange={e => setStatusFilter(e.target.value)}
+                    >
+                        <option value="all">Todos</option>
+                        <option value="pending">Pendentes</option>
+                        <option value="done">Concluídas</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div className="section-card">
+
+                {filteredTasks.length === 0 ? (
+
+                    <p>Nenhuma tarefa encontrada.</p>
+
+                ) : (
+
+                    <ul className="task-list">
+
+                        {filteredTasks.map(task => (
+
+                            <li
+                                key={task.taskId}
+                                className="task-item"
+                            >
+
+                                <div className="task-content">
+
+                                    <input
+                                        type="checkbox"
+                                        checked={task.isCompleted}
+                                        onChange={() =>
+                                            toggleTask(task.taskId)
+                                        }
+                                    />
+
+                                    <div className="task-info">
+
+                                        <h3 className={
+                                            task.isCompleted
+                                                ? "completed"
+                                                : ""
+                                        }>
+                                            {task.name}
+                                        </h3>
+
+                                        <p>
+                                            {task.description ||
+                                                "Sem descrição"}
+                                        </p>
+
+                                        <div className="task-details">
+
+                                            {task.label && (
+                                                <span className="label-chip">
+                                                    {task.label.name}
+                                                </span>
+                                            )}
+
+                                            {task.dueDate && (
+                                                <span
+                                                    className={
+                                                        isOverdue(
+                                                            task.dueDate,
+                                                            task.isCompleted
+                                                        )
+                                                            ? "date-chip overdue"
+                                                            : "date-chip"
+                                                    }
+                                                >
+                                                    {formatDate(task.dueDate)}
+                                                </span>
+                                            )}
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div className="task-actions">
+
+                                    <button
+                                        onClick={() =>
+                                            navigate(
+                                                `/tasks/update/${task.taskId}/${userId}`
+                                            )
+                                        }
+                                    >
+                                        Editar
+                                    </button>
+
+                                    <button
+                                        className="delete-button"
+                                        onClick={() =>
+                                            deleteTask(task.taskId)
+                                        }
+                                    >
+                                        Excluir
+                                    </button>
+
+                                </div>
+
+                            </li>
+
+                        ))}
+
+                    </ul>
+
+                )}
+
+            </div>
+
+            <button
+                className="secondary-button"
+                onClick={() => navigate(`/dashboard/${userId}`)}
+            >
+                Voltar ao Dashboard
+            </button>
+
+        </div>
+    );
+}
+
+export default SearchTask;

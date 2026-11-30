@@ -1,0 +1,145 @@
+
+import { useEffect, useState } from "react";
+import api from "../../api/api";
+import { Label } from "../../models/Label";
+
+function CreateTask() {
+    const userId = window.location.pathname.split("/").pop();
+
+    const [name, setName] = useState("");
+    const [description, setDescription] = useState("");
+    const [dueDate, setDueDate] = useState("");
+    const [labelId, setLabelId] = useState("");
+    const [labels, setLabels] = useState<Label[]>([]);
+    const [error, setError] = useState("");
+
+    function navigate(url: string) {
+        window.location.href = url;
+    }
+
+    useEffect(() => {
+        loadLabels();
+    }, [userId]);
+
+    async function loadLabels() {
+        try {
+            const { data } = await api.get(`/label/list/${userId}`);
+            setLabels(data);
+        } catch {
+            setError("Não foi possível carregar as etiquetas.");
+        }
+    }
+
+    async function createTask(e: React.FormEvent) {
+        e.preventDefault();
+        setError("");
+
+        try {
+            await api.post("/tasks/create", {
+                name,
+                description: description || null,
+                dueDate: dueDate || null,
+                userId: Number(userId),
+                labelId: labelId ? Number(labelId) : null
+            });
+
+            navigate(`/dashboard/${userId}`);
+        } catch (err: any) {
+            setError(
+                typeof err.response?.data === "string"
+                    ? err.response.data
+                    : "Não foi possível criar a tarefa."
+            );
+        }
+    }
+
+    return (
+        <div className="container form-container">
+
+            <div className="form-card">
+
+                <h1>Nova tarefa</h1>
+
+                {error && (
+                    <div className="alert error">
+                        {error}
+                    </div>
+                )}
+
+                <form onSubmit={createTask}>
+
+                    <label>Nome da tarefa</label>
+
+                    <input
+                        type="text"
+                        required
+                        minLength={5}
+                        maxLength={30}
+                        value={name}
+                        onChange={e => setName(e.target.value)}
+                    />
+
+                    <label>Descrição</label>
+
+                    <textarea
+                        rows={3}
+                        value={description}
+                        onChange={e => setDescription(e.target.value)}
+                    />
+
+                    <label>Data de vencimento</label>
+
+                    <input
+                        type="date"
+                        value={dueDate}
+                        onChange={e => setDueDate(e.target.value)}
+                    />
+
+                    <label>Etiqueta</label>
+
+                    <select
+                        value={labelId}
+                        onChange={e => setLabelId(e.target.value)}
+                    >
+                        <option value="">Sem etiqueta</option>
+
+                        {labels.map(label => (
+                            <option
+                                key={label.labelId}
+                                value={label.labelId}
+                            >
+                                {label.name}
+                            </option>
+                        ))}
+                    </select>
+
+                    <div className="form-buttons">
+
+                        <button
+                            type="submit"
+                            className="primary-button"
+                        >
+                            Criar
+                        </button>
+
+                        <button
+                            type="button"
+                            className="secondary-button"
+                            onClick={() =>
+                                navigate(`/dashboard/${userId}`)
+                            }
+                        >
+                            Cancelar
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    );
+}
+
+export default CreateTask;
