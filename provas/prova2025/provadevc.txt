@@ -1,0 +1,11 @@
+prova do ano passado, mas é mt complexa
+
+O QUE É? sistema de relação do usuário, item, categorio e comentário
+
+tem verificação de auth e tokem jwt
+
+feito diretamente pela IA
+
+
+O BACKEND DESSE ESTÁ DANDO ALGUNS BO/PAU
+
